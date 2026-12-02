@@ -30,9 +30,14 @@
 
 ## Состояние шагов
 
-См. `docs/TASKS.md` (галочки). Текущий шаг: 1 завершён после первого коммита.
+См. `docs/TASKS.md` (галочки). Шаги 1–3 готовы (каркас Next 16, слой БД PGlite/Neon, сид, 21 unit-тест). Текущий шаг: 4 (публичный сайт).
 
 ## Журнал решений
 
 - 2026-12-02: PRD/SPEC/TASKS написаны. Модель Gemini: `gemini-3.1-flash-lite` (стабильный ID по документации Google).
 - Следующий шаг: 2, каркас Next.js 16.
+
+- Шаги 2–3: схема лежит в `lib/db/schema.ts` (не `db/schema.sql`). `getDb()` бутстрапит схему и сид сам. Контент: `lib/content/{types,defaults,schema,seed-qa}.ts`; `schema.ts` одновременно описывает формы админки и zod-проверку. `getContent()` подставляет defaults вместо битых блоков. Маркер акцента в заголовках: `*слово*`.
+- Next 16: вместо middleware файл `proxy.ts` (экспорт `proxy`). Документация лежит в `node_modules/next/dist/docs`.
+- Vitest-конфиг: `vitest.config.mts`, env: PGLITE_DIR=memory, LLM_PROVIDER=mock.
+- Локальный `.env` создан (в git не попадает): ADMIN_PASSWORD=admin12345, mock LLM.

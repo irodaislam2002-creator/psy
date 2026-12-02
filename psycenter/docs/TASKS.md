@@ -14,22 +14,22 @@
 
 ## Шаг 2. Каркас приложения
 
-- [ ] 2.1. `package.json`: Next.js 16, React 19, TypeScript, gsap, motion, zod, `@neondatabase/serverless`, `@electric-sql/pglite`, `@fontsource-variable/montserrat`
-- [ ] 2.2. Dev-зависимости: vitest, `@playwright/test`, eslint, eslint-config-next, prettier
-- [ ] 2.3. `tsconfig` strict, ESLint flat config, Prettier, скрипты `dev`, `build`, `lint`, `typecheck`, `test`, `e2e`
-- [ ] 2.4. `lib/env.ts` (разбор переменных), `.env.example`
-- [ ] 2.5. `proxy.ts` (защита админки), заголовки безопасности в `next.config.ts`
-- [ ] 2.6. Коммит и push
+- [x] 2.1. `package.json`: Next.js 16, React 19, TypeScript, gsap, motion, zod, `@neondatabase/serverless`, `@electric-sql/pglite`, `@fontsource-variable/montserrat`
+- [x] 2.2. Dev-зависимости: vitest, `@playwright/test`, eslint, eslint-config-next, prettier
+- [x] 2.3. `tsconfig` strict, ESLint flat config, Prettier, скрипты `dev`, `build`, `lint`, `typecheck`, `test`, `e2e`
+- [x] 2.4. `lib/env.ts` (разбор переменных), `.env.example`
+- [x] 2.5. Заголовки безопасности в `next.config.ts` (`proxy.ts` делается в шаге 8.1 вместе с авторизацией)
+- [x] 2.6. Коммит и push
 
 ## Шаг 3. База данных (Neon + локальный PGlite)
 
-- [ ] 3.1. `db/schema.sql` (5 таблиц, индексы)
-- [ ] 3.2. `lib/db/client.ts`: Neon при `DATABASE_URL`, иначе PGlite; единый `query(sql, params)`; автомиграция
-- [ ] 3.3. `lib/content/defaults.ts`: стартовый контент из `index.html`
-- [ ] 3.4. Сид: контент и 12–15 стартовых вопросов, только в пустую БД
-- [ ] 3.5. Слой запросов: content, qa, chat, bookings
-- [ ] 3.6. Unit-тесты слоя запросов на PGlite
-- [ ] 3.7. Коммит и push
+- [x] 3.1. `db/schema.sql` (5 таблиц, индексы)
+- [x] 3.2. `lib/db/client.ts`: Neon при `DATABASE_URL`, иначе PGlite; единый `query(sql, params)`; автомиграция
+- [x] 3.3. `lib/content/defaults.ts`: стартовый контент из `index.html`
+- [x] 3.4. Сид: контент и 12–15 стартовых вопросов, только в пустую БД
+- [x] 3.5. Слой запросов: content, qa, chat, bookings
+- [x] 3.6. Unit-тесты слоя запросов на PGlite
+- [x] 3.7. Коммит и push
 
 ## Шаг 4. Публичный сайт и дизайн-система
 
