@@ -21,6 +21,11 @@ async function createNeon(url: string): Promise<Db> {
 
 async function createPglite(dir: string): Promise<Db> {
   const { PGlite } = await import('@electric-sql/pglite');
+  if (dir !== 'memory') {
+    const { mkdirSync } = await import('node:fs');
+    const { dirname } = await import('node:path');
+    mkdirSync(dirname(dir), { recursive: true });
+  }
   const pg = dir === 'memory' ? new PGlite() : new PGlite(dir);
   await pg.waitReady;
   return {

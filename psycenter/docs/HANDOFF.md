@@ -30,7 +30,7 @@
 
 ## Состояние шагов
 
-См. `docs/TASKS.md` (галочки). Шаги 1–3 готовы (каркас Next 16, слой БД PGlite/Neon, сид, 21 unit-тест). Текущий шаг: 4 (публичный сайт).
+См. `docs/TASKS.md` (галочки). Шаги 1–3 готовы (каркас Next 16, слой БД PGlite/Neon, сид, 21 unit-тест). Шаги 4, 5, 7 готовы (лендинг, GSAP-анимации, форма и /api/bookings). Текущий шаг: 6 (ассистент), затем 8 (админка), 9 (тесты).
 
 ## Журнал решений
 
@@ -41,3 +41,7 @@
 - Next 16: вместо middleware файл `proxy.ts` (экспорт `proxy`). Документация лежит в `node_modules/next/dist/docs`.
 - Vitest-конфиг: `vitest.config.mts`, env: PGLITE_DIR=memory, LLM_PROVIDER=mock.
 - Локальный `.env` создан (в git не попадает): ADMIN_PASSWORD=admin12345, mock LLM.
+- Шаги 4–5: сайт в `app/(site)/` (layout с ChatWidget и SiteMotion), компоненты в `components/site/`. Стили в `app/globals.css`. Анимации: `components/site/SiteMotion.tsx` (GSAP + ScrollTrigger + SplitText, импорт динамический); начальные скрытые состояния только под `html.js-motion` (класс ставит inline-скрипт в `app/layout.tsx`, при reduced-motion его нет). Правила taste-skill, которые применили: непрозрачная фиксированная шапка, FAQ открыт целиком, одна формулировка кнопки записи «Записаться на консультацию», ошибки под полями, успех только после 201.
+- Скриншоты: `node scripts/shoot.mjs <url> shots/p 1440,390`. Playwright 1.65 ищет chromium-1255, а в `/opt/pw-browsers` лежит 1243: везде указывать `executablePath: '/opt/pw-browsers/chromium'`.
+- Запуск сервера для ручной проверки: `pkill -f next` (убивает и next-server!), `PGLITE_DIR=.data/pglite-dev npm run build`, `PGLITE_DIR=.data/pglite-dev npx next start -p 3100`.
+- `RATE_LIMIT_OFF=1` отключает лимиты (для e2e).
