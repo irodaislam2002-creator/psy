@@ -15,7 +15,7 @@
   --ok: #1f6b45;
   --r-sm: 8px; /* кнопки и поля */
   --r-md: 10px; /* карточки */
-  --wrap: 1240px;
+  --wrap: 1288px;
   --gutter: 24px;
   --nav: 72px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -92,10 +92,8 @@ a {
   top: 12px;
 }
 .wrap {
-  width: 100%;
-  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  width: min(calc(100% - var(--gutter) * 2), var(--wrap));
   margin-inline: auto;
-  padding-inline: var(--gutter);
 }
 
 /* Типографика */
@@ -286,7 +284,7 @@ h3 {
     display: none;
   }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1100px) {
   .nav__links {
     display: none;
   }
@@ -334,7 +332,7 @@ h3 {
 .hero {
   position: relative;
   min-height: 100svh;
-  padding: calc(var(--nav) + 24px) 0 32px;
+  padding: calc(var(--nav) + 20px) 0 24px;
   background: var(--cream);
   overflow: hidden;
   display: flex;
@@ -383,8 +381,8 @@ h3 {
 }
 .hero__fact {
   font-weight: 600;
-  padding-left: 14px;
-  border-left: 3px solid var(--blue);
+  padding-top: 12px;
+  border-top: 3px solid var(--blue);
   max-width: 46ch;
 }
 .link--phone {
@@ -415,8 +413,9 @@ h3 {
     grid-column: auto;
   }
   .hero__arcs {
-    right: -40%;
-    width: 150%;
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
     height: 40%;
   }
 }
@@ -524,9 +523,7 @@ h3 {
   padding-block: calc(var(--nav) + clamp(16px, 2.5vw, 32px)) clamp(32px, 4vw, 56px);
   background: var(--white);
 }
-.section > .wrap {
-  width: 100%;
-}
+
 .section--cream {
   background: var(--cream);
 }

@@ -15,7 +15,7 @@ export function Footer({
 }) {
   const tel = contacts.phone.replace(/[^\d+]/g, '');
   return (
-    <footer className="footer">
+    <footer className="footer closing">
       <div className="wrap footer__grid">
         <div>
           <a className="logo logo--light" href="#top" aria-label="ОПОРА, к началу страницы">
