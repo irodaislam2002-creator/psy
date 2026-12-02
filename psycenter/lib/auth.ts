@@ -15,7 +15,13 @@ function b64url(bytes: ArrayBuffer | Uint8Array): string {
 }
 
 async function hmac(data: string, secret: string): Promise<string> {
-  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const key = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
   return b64url(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
 }
 
@@ -29,7 +35,11 @@ export async function signToken(now = Date.now(), secret = env.sessionSecret): P
   return `${payload}.${await hmac(payload, secret)}`;
 }
 
-export async function verifyToken(token: string | undefined, now = Date.now(), secret = env.sessionSecret): Promise<boolean> {
+export async function verifyToken(
+  token: string | undefined,
+  now = Date.now(),
+  secret = env.sessionSecret,
+): Promise<boolean> {
   if (!token || secret.length < 16) return false;
   const [payload, sig] = token.split('.');
   if (!payload || !sig) return false;

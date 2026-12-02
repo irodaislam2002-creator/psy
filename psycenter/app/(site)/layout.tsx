@@ -25,7 +25,14 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <>
       {children}
       <SiteMotion />
-      <ChatWidget config={{ name: assistant.name, greeting: assistant.greeting, quick: assistant.quick, disclaimer: assistant.disclaimer }} />
+      <ChatWidget
+        config={{
+          name: assistant.name,
+          greeting: assistant.greeting,
+          quick: assistant.quick,
+          disclaimer: assistant.disclaimer,
+        }}
+      />
     </>
   );
 }

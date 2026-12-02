@@ -24,15 +24,38 @@ const CANCEL = /^\s*(отмена|отменить|отмените|стоп|н�
 const GENERIC = new Set(['консу', 'прием', 'сесси', 'встре', 'запис', 'психо']);
 
 const ALIASES: Record<string, string> = {
-  ребен: 'детск', дети: 'детск', дочь: 'детск', доче: 'детск', сын: 'детск', подро: 'подро', школ: 'детск',
-  муж: 'семей', жена: 'семей', супру: 'семей', пара: 'парна', парой: 'парна', вдвоем: 'парна', отнош: 'семей',
-  срочн: 'кризи', горе: 'кризи', утрат: 'кризи', групп: 'групп', онлайн: 'онлай', видео: 'онлай',
-  тревог: 'индив', себя: 'индив', взросл: 'индив', выгор: 'индив',
+  ребен: 'детск',
+  дети: 'детск',
+  дочь: 'детск',
+  доче: 'детск',
+  сын: 'детск',
+  подро: 'подро',
+  школ: 'детск',
+  муж: 'семей',
+  жена: 'семей',
+  супру: 'семей',
+  пара: 'парна',
+  парой: 'парна',
+  вдвоем: 'парна',
+  отнош: 'семей',
+  срочн: 'кризи',
+  горе: 'кризи',
+  утрат: 'кризи',
+  групп: 'групп',
+  онлайн: 'онлай',
+  видео: 'онлай',
+  тревог: 'индив',
+  себя: 'индив',
+  взросл: 'индив',
+  выгор: 'индив',
 };
 
 /** Направление по словам посетителя. Возвращает название услуги из списка либо «не знаю». */
 export function detectService(text: string, services: { title: string; text?: string }[]): string | null {
-  if (/не знаю|не уверен|не уверена|затрудня|помогите выбрать|посоветуйте|подскажите.*(выбр|подойд)/i.test(text)) return UNSURE_SERVICE;
+  if (
+    /не знаю|не уверен|не уверена|затрудня|помогите выбрать|посоветуйте|подскажите.*(выбр|подойд)/i.test(text)
+  )
+    return UNSURE_SERVICE;
   const q = new Set([...stems(text)].filter((w) => !GENERIC.has(w)));
   for (const t of tokenize(text)) {
     const target = Object.entries(ALIASES).find(([k]) => t.startsWith(k))?.[1];
@@ -70,7 +93,9 @@ export function extractPhone(text: string): string | null {
 }
 
 function extractName(text: string, awaiting: boolean): string | null {
-  const m = text.match(/(?:меня зовут|мое имя|моё имя|зовите меня)\s+([\p{L}'’.-]{2,30}(?:\s+[\p{L}'’.-]{2,30})?)/iu);
+  const m = text.match(
+    /(?:меня зовут|мое имя|моё имя|зовите меня)\s+([\p{L}'’.-]{2,30}(?:\s+[\p{L}'’.-]{2,30})?)/iu,
+  );
   if (m && isValidName(m[1])) return titleCase(m[1]);
   if (awaiting) {
     const cleaned = text
@@ -108,7 +133,11 @@ export function advanceBooking(
   services: { title: string; text?: string }[],
 ): BookingStep {
   if (prev && CANCEL.test(text)) {
-    return { draft: null, cancelled: true, reply: 'Хорошо, запись отменена. Если захотите записаться, напишите «записаться».' };
+    return {
+      draft: null,
+      cancelled: true,
+      reply: 'Хорошо, запись отменена. Если захотите записаться, напишите «записаться».',
+    };
   }
   const draft: BookingDraft = { ...(prev ?? {}) };
 

@@ -15,7 +15,10 @@ const SCHEMA = {
 
 export function buildGeminiRequest(input: LlmInput) {
   const contents = [
-    ...input.history.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+    ...input.history.map((m) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content }],
+    })),
     { role: 'user', parts: [{ text: input.question }] },
   ];
   return {
@@ -31,7 +34,8 @@ export function buildGeminiRequest(input: LlmInput) {
 }
 
 export function extractGeminiText(data: unknown): string {
-  const parts = (data as { candidates?: { content?: { parts?: { text?: string }[] } }[] })?.candidates?.[0]?.content?.parts;
+  const parts = (data as { candidates?: { content?: { parts?: { text?: string }[] } }[] })?.candidates?.[0]
+    ?.content?.parts;
   const text = parts?.map((p) => p.text ?? '').join('') ?? '';
   if (!text) throw new LlmError('Gemini не вернул текст');
   return text;

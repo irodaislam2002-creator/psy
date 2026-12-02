@@ -33,7 +33,11 @@ export function AdminNav({ newBookings }: { newBookings: number }) {
           return (
             <Link key={l.href} href={l.href} aria-current={active ? 'page' : undefined}>
               {l.label}
-              {l.href === '/admin/bookings' && newBookings > 0 && <span className="a-badge" aria-label={`новых: ${newBookings}`}>{newBookings}</span>}
+              {l.href === '/admin/bookings' && newBookings > 0 && (
+                <span className="a-badge" aria-label={`новых: ${newBookings}`}>
+                  {newBookings}
+                </span>
+              )}
             </Link>
           );
         })}

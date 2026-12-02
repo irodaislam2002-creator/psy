@@ -13,11 +13,10 @@ export async function seedDatabase(db: Db): Promise<void> {
   const have = await db.query<{ n: number }>(`select count(*)::int as n from qa_entries`);
   if ((have[0]?.n ?? 0) === 0) {
     for (const qa of SEED_QA) {
-      await db.query(`insert into qa_entries (question, answer, keywords, source) values ($1, $2, $3, 'admin')`, [
-        qa.question,
-        qa.answer,
-        qa.keywords,
-      ]);
+      await db.query(
+        `insert into qa_entries (question, answer, keywords, source) values ($1, $2, $3, 'admin')`,
+        [qa.question, qa.answer, qa.keywords],
+      );
     }
   }
 }

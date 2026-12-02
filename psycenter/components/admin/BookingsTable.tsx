@@ -4,7 +4,12 @@ import { useMemo, useState } from 'react';
 import type { Booking, BookingStatus } from '@/lib/db/types';
 import { adminFetch, errorText, formatDate } from './api';
 
-const LABEL: Record<BookingStatus, string> = { new: 'Новая', in_progress: 'В работе', done: 'Выполнена', cancelled: 'Отменена' };
+const LABEL: Record<BookingStatus, string> = {
+  new: 'Новая',
+  in_progress: 'В работе',
+  done: 'Выполнена',
+  cancelled: 'Отменена',
+};
 const ORDER: BookingStatus[] = ['new', 'in_progress', 'done', 'cancelled'];
 
 export function BookingsTable({ initial }: { initial: Booking[] }) {
@@ -22,7 +27,10 @@ export function BookingsTable({ initial }: { initial: Booking[] }) {
 
   async function setStatus(id: number, status: BookingStatus) {
     setError('');
-    const res = await adminFetch<{ item: Booking }>(`/api/admin/bookings/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+    const res = await adminFetch<{ item: Booking }>(`/api/admin/bookings/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
     if (res.ok) setItems((all) => all.map((b) => (b.id === id ? res.data.item : b)));
     else setError(errorText(res.data));
   }
@@ -42,7 +50,14 @@ export function BookingsTable({ initial }: { initial: Booking[] }) {
     <>
       <div className="a-tabs" role="tablist" aria-label="Фильтр по статусу">
         {(['all', ...ORDER] as const).map((s) => (
-          <button key={s} type="button" role="tab" aria-selected={filter === s} onClick={() => setFilter(s)} data-filter={s}>
+          <button
+            key={s}
+            type="button"
+            role="tab"
+            aria-selected={filter === s}
+            onClick={() => setFilter(s)}
+            data-filter={s}
+          >
             {s === 'all' ? 'Все' : LABEL[s]} <span>{counts[s]}</span>
           </button>
         ))}
@@ -84,7 +99,12 @@ export function BookingsTable({ initial }: { initial: Booking[] }) {
                     <label className="a-sr" htmlFor={`st-${b.id}`}>
                       Статус заявки {b.id}
                     </label>
-                    <select id={`st-${b.id}`} value={b.status} onChange={(e) => setStatus(b.id, e.target.value as BookingStatus)} data-status-select>
+                    <select
+                      id={`st-${b.id}`}
+                      value={b.status}
+                      onChange={(e) => setStatus(b.id, e.target.value as BookingStatus)}
+                      data-status-select
+                    >
                       {ORDER.map((s) => (
                         <option key={s} value={s}>
                           {LABEL[s]}
@@ -93,7 +113,12 @@ export function BookingsTable({ initial }: { initial: Booking[] }) {
                     </select>
                   </td>
                   <td>
-                    <button type="button" className="a-btn a-btn--danger" onClick={() => remove(b.id)} data-delete>
+                    <button
+                      type="button"
+                      className="a-btn a-btn--danger"
+                      onClick={() => remove(b.id)}
+                      data-delete
+                    >
                       {confirm === b.id ? 'Точно удалить?' : 'Удалить'}
                     </button>
                   </td>

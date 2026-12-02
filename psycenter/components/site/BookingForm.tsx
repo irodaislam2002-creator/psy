@@ -38,13 +38,17 @@ export function BookingForm({ title, hint, services, cta, variant = 'hero', with
     };
     const local: Errors = {};
     if (payload.name.trim().length < 2) local.name = 'Напишите имя, не короче двух букв';
-    if (payload.phone.replace(/\D/g, '').length < 9) local.phone = 'Укажите номер из 9–15 цифр, например +998 90 123 45 67';
+    if (payload.phone.replace(/\D/g, '').length < 9)
+      local.phone = 'Укажите номер из 9–15 цифр, например +998 90 123 45 67';
     if (!payload.service) local.service = 'Выберите направление';
     if (!payload.consent) local.consent = 'Нужно согласие с политикой конфиденциальности';
     if (Object.keys(local).length) {
       setErrors(local);
       const count = Object.keys(local).length;
-      setStatus({ kind: 'error', text: `Исправьте ${count} ${count === 1 ? 'поле' : count < 5 ? 'поля' : 'полей'} и отправьте снова.` });
+      setStatus({
+        kind: 'error',
+        text: `Исправьте ${count} ${count === 1 ? 'поле' : count < 5 ? 'поля' : 'полей'} и отправьте снова.`,
+      });
       const first = (['name', 'phone', 'service', 'consent'] as const).find((k) => local[k]);
       if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
@@ -60,15 +64,24 @@ export function BookingForm({ title, hint, services, cta, variant = 'hero', with
       clearTimeout(timer);
       if (res.status === 201) {
         form.reset();
-        setStatus({ kind: 'sent', text: 'Заявка принята. Администратор свяжется с вами в течение 30 минут в рабочее время.' });
+        setStatus({
+          kind: 'sent',
+          text: 'Заявка принята. Администратор свяжется с вами в течение 30 минут в рабочее время.',
+        });
         return;
       }
       const body = (await res.json().catch(() => ({}))) as { error?: string; fields?: Errors };
       if (body.fields) setErrors(body.fields);
-      setStatus({ kind: 'error', text: body.error ?? 'Не удалось отправить заявку. Позвоните нам, пожалуйста.' });
+      setStatus({
+        kind: 'error',
+        text: body.error ?? 'Не удалось отправить заявку. Позвоните нам, пожалуйста.',
+      });
     } catch {
       clearTimeout(timer);
-      setStatus({ kind: 'error', text: 'Нет связи с сервером. Данные в форме сохранены, попробуйте ещё раз.' });
+      setStatus({
+        kind: 'error',
+        text: 'Нет связи с сервером. Данные в форме сохранены, попробуйте ещё раз.',
+      });
     }
   }
 
@@ -84,14 +97,21 @@ export function BookingForm({ title, hint, services, cta, variant = 'hero', with
       data-booking-form={variant}
       aria-labelledby={id('title')}
     >
-      <h2 className="form__title" id={id('title')}>
+      <p className="form__title" id={id('title')}>
         {title}
-      </h2>
+      </p>
       <p className="form__hint">{hint}</p>
 
       <div className="field">
         <label htmlFor={id('name')}>Ваше имя</label>
-        <input id={id('name')} name="name" type="text" autoComplete="name" aria-invalid={!!err('name')} aria-describedby={err('name') ? id('name-e') : undefined} />
+        <input
+          id={id('name')}
+          name="name"
+          type="text"
+          autoComplete="name"
+          aria-invalid={!!err('name')}
+          aria-describedby={err('name') ? id('name-e') : undefined}
+        />
         {err('name') && (
           <p className="field__error" id={id('name-e')}>
             {err('name')}
@@ -100,7 +120,15 @@ export function BookingForm({ title, hint, services, cta, variant = 'hero', with
       </div>
       <div className="field">
         <label htmlFor={id('phone')}>Телефон</label>
-        <input id={id('phone')} name="phone" type="tel" autoComplete="tel" inputMode="tel" aria-invalid={!!err('phone')} aria-describedby={err('phone') ? id('phone-e') : undefined} />
+        <input
+          id={id('phone')}
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          inputMode="tel"
+          aria-invalid={!!err('phone')}
+          aria-describedby={err('phone') ? id('phone-e') : undefined}
+        />
         {err('phone') && (
           <p className="field__error" id={id('phone-e')}>
             {err('phone')}
@@ -109,7 +137,13 @@ export function BookingForm({ title, hint, services, cta, variant = 'hero', with
       </div>
       <div className="field">
         <label htmlFor={id('service')}>Направление</label>
-        <select id={id('service')} name="service" defaultValue="" aria-invalid={!!err('service')} aria-describedby={err('service') ? id('service-e') : undefined}>
+        <select
+          id={id('service')}
+          name="service"
+          defaultValue=""
+          aria-invalid={!!err('service')}
+          aria-describedby={err('service') ? id('service-e') : undefined}
+        >
           <option value="" disabled>
             Выберите направление
           </option>
@@ -133,7 +167,13 @@ export function BookingForm({ title, hint, services, cta, variant = 'hero', with
         </div>
       )}
       <div className="field field--check">
-        <input id={id('consent')} name="consent" type="checkbox" aria-invalid={!!err('consent')} aria-describedby={err('consent') ? id('consent-e') : undefined} />
+        <input
+          id={id('consent')}
+          name="consent"
+          type="checkbox"
+          aria-invalid={!!err('consent')}
+          aria-describedby={err('consent') ? id('consent-e') : undefined}
+        />
         <label htmlFor={id('consent')}>
           Согласен(на) с <Link href="/privacy">политикой конфиденциальности</Link> и обработкой данных
         </label>
@@ -146,7 +186,12 @@ export function BookingForm({ title, hint, services, cta, variant = 'hero', with
       <button type="submit" className="btn btn--primary btn--block">
         {cta}
       </button>
-      <p className={`form__status form__status--${status.kind}`} role="status" data-form-status data-sent={status.kind === 'sent' ? '' : undefined}>
+      <p
+        className={`form__status form__status--${status.kind}`}
+        role="status"
+        data-form-status
+        data-sent={status.kind === 'sent' ? '' : undefined}
+      >
         {status.text}
       </p>
     </form>

@@ -30,7 +30,7 @@
 
 ## Состояние шагов
 
-См. `docs/TASKS.md` (галочки). Шаги 1–3 готовы (каркас Next 16, слой БД PGlite/Neon, сид, 21 unit-тест). Шаги 1–8 готовы. Осталось: 9 (Playwright e2e, линтеры, сборка, скриншоты, gate скилла), 10 (README, отчёт).
+См. `docs/TASKS.md` (галочки). Шаги 1–3 готовы (каркас Next 16, слой БД PGlite/Neon, сид, 21 unit-тест). Шаги 1–8 готовы. Шаг 9: e2e (63 теста), unit (84), lint, typecheck, prettier, build зелёные; gate taste-skill в работе (см. ниже). Шаг 10: README готов, остался финальный отчёт.
 
 ## Журнал решений
 
@@ -53,3 +53,13 @@
 - Проверено руками: защита маршрутов, вход (неверный пароль 401, верный 200), чужой Origin 403, скриншоты /admin/bookings и /admin/content/services в порядке.
 - ПЛАН ШАГА 9: (1) `playwright.config.ts`: chromium `executablePath: '/opt/pw-browsers/chromium'`, webServer = `npm run build && next start -p 3200` (или готовая сборка) с env `PGLITE_DIR=.data/e2e-<timestamp>` (чистая БД), `LLM_PROVIDER=mock`, `RATE_LIMIT_OFF=1`, `ADMIN_PASSWORD=admin12345`, `SESSION_SECRET=...`; workers=1, `--trace off`. (2) Тесты в `e2e/`: landing.spec (якоря, h1, нет горизонтального скролла), booking.spec (форма: ошибки под полями, успех только после 201, заявка видна в админке), chat.spec (кнопка fixed при прокрутке; ответ из БД; новый вопрос → mock AI → сохранён → повтор из БД; запись из чата; кризис; правка и удаление сообщения; очистка), admin.spec (логин, неверный пароль, закрытые маршруты, правка контента меняет сайт и сброс, CRUD вопросов, статусы заявок, правка/удаление сообщения в журнале, «в базу вопросов»), responsive.spec (скриншоты 1440/1024/768/390 + проверка переполнения и что виджет не перекрывает ничего критичного), reduced-motion.spec (всё видно без анимаций). (3) `npm run lint`, `typecheck`, `build`, `test`, `e2e` — всё зелёное. (4) Прогнать gate/copy-lint taste-skill (см. SKILL.md, шаг 6: `node .claude/skills/design-taste-frontend/scripts/copy-lint.mjs <html> --kind service`; для Next-сборки gate с `--start http://localhost:PORT/`), исправить FAIL, WARN объяснить. Правила unslop применить к текстам вручную (русский).
 - Важно: если контекст около 200k, дописать сюда прогресс и сделать `/compact` (сам ассистент команду выполнить не может, нужно попросить пользователя или завершить ход с напоминанием).
+
+## Статус шага 9 (обновлено перед возможным /compact)
+
+- Зелёное: `npm run lint`, `typecheck`, `format:check`, `npm test` (84), `npm run e2e` (63, ~1 мин, `npm run build` внутри), `npm run build`. Конфиг Playwright: `playwright.config.ts` (порт 3200, `PGLITE_DIR=memory`, mock LLM, RATE_LIMIT_OFF=1). Спеки: `e2e/{landing,booking,chat,admin,responsive,motion}.spec.ts`, хелперы `e2e/helpers.ts` (`openChat` ждёт `/api/chat/history`, иначе счётчики гонятся).
+- copy-lint taste-skill: 0 FAIL, 0 WARN (`node .claude/skills/design-taste-frontend/scripts/copy-lint.mjs <html> --kind service`; html взять `curl localhost:PORT/`).
+- gate taste-skill: запуск как root требует обёртку Chrome с `--no-sandbox`: скрипт `chrome-nosandbox` в scratchpad (`exec /opt/pw-browsers/chromium --no-sandbox --disable-dev-shm-usage "$@"`), затем `CHROME_PATH=<обёртка> node .claude/skills/design-taste-frontend/scripts/gate.mjs` (сервер должен работать на :3100, `--start` уже задан в `.taste-skill/build.json`, папка в .gitignore). Раунд 1: 63 FAIL. Исправлено: контраст (--muted #45454d), логотип в одну строку, h2 форм и подвала заменены на p, общие линии 12-колоночной сетки у hero/контактов/подвала, tap-size в подвале, секции min-height 100svh. Раунд 2 запущен.
+- Что в gate НЕ чиним, потому что это противоречит ТЗ заказчика или требует kit скилла: `effect-kind` (ScrollTrigger на service-странице; ТЗ просило GSAP и «живой» сайт, оставлена одна scrub-сцена), `no-visual/text-only/card-visual` (заказчик выбрал векторные формы без фото), `hero-enter`/`moment-none` (скилл ждёт свой kit `assets/motion` с `html.m-enter`; у нас свой GSAP-вход), `nav-covers div.chat` (виджет по ТЗ обязан быть fixed), `hero-fold` на 390 (форма записи в hero на телефоне нужна конверсии).
+- Правило скилла: не править файлы kit, FAIL, признанный ложным, фиксировать в `.taste-skill/waivers.json` (до 5, с причиной 12+ символов), а не обходить проверку.
+- Осталось: дочитать результат gate 2, при необходимости раунд 3, запустить `npm run e2e` ещё раз после правок CSS, закоммитить шаг 9 и 10, финальный отчёт пользователю (честно перечислить открытые FAIL gate).
+- Напоминание пользователю: ассистент не может сам выполнить `/compact`, это команда клиента.

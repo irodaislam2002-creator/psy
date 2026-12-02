@@ -39,7 +39,9 @@ export async function sessionExists(id: string): Promise<boolean> {
 
 export async function getMessages(sessionId: string): Promise<ChatMessage[]> {
   const db = await getDb();
-  const rows = await db.query<MsgRow>(`select * from chat_messages where session_id = $1 order by id`, [sessionId]);
+  const rows = await db.query<MsgRow>(`select * from chat_messages where session_id = $1 order by id`, [
+    sessionId,
+  ]);
   return rows.map(map);
 }
 

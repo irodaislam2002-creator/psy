@@ -71,13 +71,22 @@ export async function answer(sessionId: string, text: string, history: ChatMessa
     .filter((m) => m.source !== 'crisis')
     .slice(-6)
     .map((m) => ({ role: m.role, content: m.content.slice(0, 600) }));
-  const result = await askLlm({ question: text, history: prior, system: buildSystemPrompt(content, related) });
+  const result = await askLlm({
+    question: text,
+    history: prior,
+    system: buildSystemPrompt(content, related),
+  });
   if (!result) return { content: content.assistant.unavailable, source: 'fallback' };
 
   const { answer: a } = result;
   let qaId: number | null = null;
   if (shouldSaveAnswer(a, entries)) {
-    const saved = await createQa({ question: a.questionGeneralized.trim(), answer: a.answer, keywords: '', source: 'ai' });
+    const saved = await createQa({
+      question: a.questionGeneralized.trim(),
+      answer: a.answer,
+      keywords: '',
+      source: 'ai',
+    });
     qaId = saved.id;
   }
   return { content: a.answer, source: 'ai', qaId };
@@ -88,13 +97,18 @@ export async function handleUserMessage(sessionId: string, ipHash: string | null
   const history = await getMessages(sessionId);
   const user = await addMessage({ sessionId, role: 'user', content: text });
   const reply = await answer(sessionId, text, history);
-  const assistant = await addMessage({ sessionId, role: 'assistant', content: reply.content, source: reply.source, qaId: reply.qaId });
+  const assistant = await addMessage({
+    sessionId,
+    role: 'assistant',
+    content: reply.content,
+    source: reply.source,
+    qaId: reply.qaId,
+  });
   return { user, assistant };
 }
 
 export type EditResult =
-  | { ok: true; user: ChatMessage; assistant: ChatMessage }
-  | { ok: false; status: number; error: string };
+  { ok: true; user: ChatMessage; assistant: ChatMessage } | { ok: false; status: number; error: string };
 
 /** Правка своего последнего сообщения: старый ответ удаляется, новый строится заново. */
 export async function editUserMessage(sessionId: string, id: number, text: string): Promise<EditResult> {
@@ -103,14 +117,26 @@ export async function editUserMessage(sessionId: string, id: number, text: strin
   if (msg.role !== 'user') return { ok: false, status: 403, error: 'Можно править только свои сообщения' };
   const all = await getMessages(sessionId);
   const lastUser = [...all].reverse().find((m) => m.role === 'user');
-  if (lastUser?.id !== id) return { ok: false, status: 409, error: 'Можно править только последнее сообщение' };
+  if (lastUser?.id !== id)
+    return { ok: false, status: 409, error: 'Можно править только последнее сообщение' };
   const oldReply = await getReplyTo(id, sessionId);
-  if (oldReply?.source === 'booking') return { ok: false, status: 409, error: 'Сообщение в записи править нельзя. Напишите «отмена» и начните заново.' };
+  if (oldReply?.source === 'booking')
+    return {
+      ok: false,
+      status: 409,
+      error: 'Сообщение в записи править нельзя. Напишите «отмена» и начните заново.',
+    };
   if (oldReply) await deleteMessage(oldReply.id);
   const user = (await updateMessageContent(id, text))!;
   const history = (await getMessages(sessionId)).filter((m) => m.id < id);
   const reply = await answer(sessionId, text, history);
-  const assistant = await addMessage({ sessionId, role: 'assistant', content: reply.content, source: reply.source, qaId: reply.qaId });
+  const assistant = await addMessage({
+    sessionId,
+    role: 'assistant',
+    content: reply.content,
+    source: reply.source,
+    qaId: reply.qaId,
+  });
   return { ok: true, user, assistant };
 }
 

@@ -48,7 +48,13 @@ export function Hero({ hero, facts, services, cta, contacts }: Props) {
           )}
         </div>
         <div className="hero__form" id="top-form" data-hero-form>
-          <BookingForm title={hero.formTitle} hint={hero.formHint} services={services} cta={cta} variant="hero" />
+          <BookingForm
+            title={hero.formTitle}
+            hint={hero.formHint}
+            services={services}
+            cta={cta}
+            variant="hero"
+          />
         </div>
       </div>
     </section>

@@ -30,7 +30,14 @@ export function LoginForm() {
       <p className="a-muted">Сайт центра «ОПОРА»</p>
       <div className="a-field">
         <label htmlFor="password">Пароль</label>
-        <input id="password" name="password" type="password" autoComplete="current-password" required aria-describedby={error ? 'login-error' : undefined} />
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          required
+          aria-describedby={error ? 'login-error' : undefined}
+        />
       </div>
       <button className="a-btn a-btn--primary" type="submit" disabled={busy}>
         Войти

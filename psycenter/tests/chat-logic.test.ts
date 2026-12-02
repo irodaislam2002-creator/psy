@@ -10,21 +10,30 @@ import { DEFAULT_CONTENT } from '@/lib/content/defaults';
 const services = DEFAULT_CONTENT.services.items;
 
 describe('кризис', () => {
-  it.each(['Не хочу больше жить', 'думаю покончить с собой', 'мысли о суициде', 'хочу умереть', 'порезать себя', 'незачем жить'])(
-    'распознаёт: %s',
-    (t) => expect(isCrisis(t)).toBe(true),
-  );
-  it.each(['Сколько стоит консультация?', 'Хочу записаться', 'как справиться с тревогой', 'у меня стресс на работе'])(
-    'не срабатывает на: %s',
-    (t) => expect(isCrisis(t)).toBe(false),
-  );
+  it.each([
+    'Не хочу больше жить',
+    'думаю покончить с собой',
+    'мысли о суициде',
+    'хочу умереть',
+    'порезать себя',
+    'незачем жить',
+  ])('распознаёт: %s', (t) => expect(isCrisis(t)).toBe(true));
+  it.each([
+    'Сколько стоит консультация?',
+    'Хочу записаться',
+    'как справиться с тревогой',
+    'у меня стресс на работе',
+  ])('не срабатывает на: %s', (t) => expect(isCrisis(t)).toBe(false));
 });
 
 describe('намерение записаться', () => {
-  it.each(['Записаться на консультацию', 'хочу записаться', 'Как мне попасть к психологу', 'запишите меня'])('%s', (t) =>
-    expect(hasBookingIntent(t)).toBe(true),
+  it.each(['Записаться на консультацию', 'хочу записаться', 'Как мне попасть к психологу', 'запишите меня'])(
+    '%s',
+    (t) => expect(hasBookingIntent(t)).toBe(true),
   );
-  it.each(['Сколько стоит консультация?', 'Это конфиденциально?', 'привет'])('нет: %s', (t) => expect(hasBookingIntent(t)).toBe(false));
+  it.each(['Сколько стоит консультация?', 'Это конфиденциально?', 'привет'])('нет: %s', (t) =>
+    expect(hasBookingIntent(t)).toBe(false),
+  );
 });
 
 describe('сбор заявки', () => {
@@ -50,11 +59,19 @@ describe('сбор заявки', () => {
     s = advanceBooking(s.draft, '+998 90 123 45 67', services);
     expect(s.reply).toMatch(/направление/);
     s = advanceBooking(s.draft, 'индивидуальная терапия', services);
-    expect(s.complete).toEqual({ name: 'Анна', phone: '+998 90 123 45 67', service: 'Индивидуальная терапия' });
+    expect(s.complete).toEqual({
+      name: 'Анна',
+      phone: '+998 90 123 45 67',
+      service: 'Индивидуальная терапия',
+    });
     expect(s.draft).toBeNull();
   });
   it('берёт всё из одного сообщения', () => {
-    const s = advanceBooking(null, 'Меня зовут Дилноза, хочу записаться на онлайн-консультации, +998 90 111 22 33', services);
+    const s = advanceBooking(
+      null,
+      'Меня зовут Дилноза, хочу записаться на онлайн-консультации, +998 90 111 22 33',
+      services,
+    );
     expect(s.complete?.name).toBe('Дилноза');
     expect(s.complete?.service).toBe('Онлайн-консультации');
   });
@@ -70,7 +87,13 @@ describe('сбор заявки', () => {
 });
 
 describe('ответ модели', () => {
-  const good = { answer: 'Ответ достаточной длины для базы.', on_topic: true, confident: true, shareable: true, question_generalized: 'Есть ли парковка?' };
+  const good = {
+    answer: 'Ответ достаточной длины для базы.',
+    on_topic: true,
+    confident: true,
+    shareable: true,
+    question_generalized: 'Есть ли парковка?',
+  };
   it('разбирает JSON, в том числе в оградах', () => {
     expect(parseLlmJson(JSON.stringify(good)).questionGeneralized).toBe('Есть ли парковка?');
     expect(parseLlmJson('```json\n' + JSON.stringify(good) + '\n```').onTopic).toBe(true);
@@ -86,14 +109,20 @@ describe('ответ модели', () => {
     expect(a.shareable).toBe(false);
   });
   it('запрос Gemini содержит модель-независимую схему и системную инструкцию', () => {
-    const r = buildGeminiRequest({ question: 'Привет', history: [{ role: 'assistant', content: 'Здравствуйте' }], system: 'SYS' });
+    const r = buildGeminiRequest({
+      question: 'Привет',
+      history: [{ role: 'assistant', content: 'Здравствуйте' }],
+      system: 'SYS',
+    });
     expect(r.systemInstruction.parts[0].text).toBe('SYS');
     expect(r.contents.map((c) => c.role)).toEqual(['model', 'user']);
     expect(r.generationConfig.responseMimeType).toBe('application/json');
     expect(r.generationConfig.responseSchema.required).toContain('shareable');
   });
   it('извлекает текст из ответа Gemini', () => {
-    expect(extractGeminiText({ candidates: [{ content: { parts: [{ text: '{"a":' }, { text: '1}' }] } }] })).toBe('{"a":1}');
+    expect(
+      extractGeminiText({ candidates: [{ content: { parts: [{ text: '{"a":' }, { text: '1}' }] } }] }),
+    ).toBe('{"a":1}');
     expect(() => extractGeminiText({ candidates: [] })).toThrow();
   });
   it('запрос Groq в формате OpenAI', () => {
@@ -104,7 +133,13 @@ describe('ответ модели', () => {
 });
 
 describe('что попадает в базу вопросов', () => {
-  const base = { answer: 'Парковка у входа бесплатная для клиентов.', onTopic: true, confident: true, shareable: true, questionGeneralized: 'Есть ли у центра парковка?' };
+  const base = {
+    answer: 'Парковка у входа бесплатная для клиентов.',
+    onTopic: true,
+    confident: true,
+    shareable: true,
+    questionGeneralized: 'Есть ли у центра парковка?',
+  };
   it('сохраняет общий, уверенный, по теме ответ', () => expect(shouldSaveAnswer(base, [])).toBe(true));
   it.each([
     ['не по теме', { onTopic: false }],

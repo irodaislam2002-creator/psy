@@ -30,9 +30,7 @@ export default async function Overview() {
         </li>
         <li className="a-card">
           <span className="a-stat__n">{qa.length}</span>
-          <span>
-            вопросов в базе, из них {ai} от AI
-          </span>
+          <span>вопросов в базе, из них {ai} от AI</span>
           <Link href="/admin/qa">База вопросов</Link>
         </li>
       </ul>

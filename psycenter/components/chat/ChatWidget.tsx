@@ -19,8 +19,14 @@ interface Msg {
   canEdit: boolean;
 }
 
-async function api<T>(url: string, init?: RequestInit): Promise<{ ok: boolean; status: number; data: T & { error?: string } }> {
-  const res = await fetch(url, { ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) } });
+async function api<T>(
+  url: string,
+  init?: RequestInit,
+): Promise<{ ok: boolean; status: number; data: T & { error?: string } }> {
+  const res = await fetch(url, {
+    ...init,
+    headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
+  });
   const data = (await res.json().catch(() => ({}))) as T & { error?: string };
   return { ok: res.ok, status: res.status, data };
 }
@@ -28,7 +34,10 @@ async function api<T>(url: string, init?: RequestInit): Promise<{ ok: boolean; s
 function ChatIcon() {
   return (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5v-8Z" fill="currentColor" />
+      <path
+        d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5v-8Z"
+        fill="currentColor"
+      />
     </svg>
   );
 }
@@ -85,8 +94,14 @@ export function ChatWidget({ config }: { config: AssistantConfig }) {
     setError('');
     setBusy(true);
     setInput('');
-    setMessages((m) => [...m, { id: -1, role: 'user', content: value, source: null, edited: false, canEdit: false }]);
-    const res = await api<{ messages: Msg[] }>('/api/chat', { method: 'POST', body: JSON.stringify({ message: value }) }).catch(() => null);
+    setMessages((m) => [
+      ...m,
+      { id: -1, role: 'user', content: value, source: null, edited: false, canEdit: false },
+    ]);
+    const res = await api<{ messages: Msg[] }>('/api/chat', {
+      method: 'POST',
+      body: JSON.stringify({ message: value }),
+    }).catch(() => null);
     setBusy(false);
     if (res?.ok) {
       setMessages(res.data.messages);
@@ -117,7 +132,9 @@ export function ChatWidget({ config }: { config: AssistantConfig }) {
 
   async function remove(id: number) {
     setError('');
-    const res = await api<{ messages: Msg[] }>(`/api/chat/messages/${id}`, { method: 'DELETE' }).catch(() => null);
+    const res = await api<{ messages: Msg[] }>(`/api/chat/messages/${id}`, { method: 'DELETE' }).catch(
+      () => null,
+    );
     if (res?.ok) setMessages(res.data.messages);
     else setError(res?.data.error ?? 'Не удалось удалить сообщение.');
   }
@@ -165,15 +182,32 @@ export function ChatWidget({ config }: { config: AssistantConfig }) {
                 <button type="button" className="chat__tool" onClick={clearAll} data-chat-clear>
                   {confirmClear ? 'Точно очистить?' : 'Очистить'}
                 </button>
-                <button type="button" className="chat__tool chat__tool--icon" onClick={close} aria-label="Закрыть чат">
+                <button
+                  type="button"
+                  className="chat__tool chat__tool--icon"
+                  onClick={close}
+                  aria-label="Закрыть чат"
+                >
                   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                    <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path
+                      d="M3 3l10 10M13 3L3 13"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
                   </svg>
                 </button>
               </div>
             </header>
 
-            <div className="chat__log" ref={listRef} role="log" aria-live="polite" aria-relevant="additions" data-chat-log>
+            <div
+              className="chat__log"
+              ref={listRef}
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions"
+              data-chat-log
+            >
               <div className="msg msg--assistant">
                 <p>{config.greeting}</p>
               </div>
@@ -217,7 +251,11 @@ export function ChatWidget({ config }: { config: AssistantConfig }) {
                       {m.id > 0 && (
                         <div className="msg__actions">
                           {m.role === 'user' && m.canEdit && (
-                            <button type="button" onClick={() => setEditing({ id: m.id, text: m.content })} data-chat-edit>
+                            <button
+                              type="button"
+                              onClick={() => setEditing({ id: m.id, text: m.content })}
+                              data-chat-edit
+                            >
                               Изменить
                             </button>
                           )}
@@ -231,7 +269,11 @@ export function ChatWidget({ config }: { config: AssistantConfig }) {
                 </motion.div>
               ))}
               {busy && (
-                <div className="msg msg--assistant msg--typing" aria-label="Ассистент печатает" data-chat-typing>
+                <div
+                  className="msg msg--assistant msg--typing"
+                  aria-label="Ассистент печатает"
+                  data-chat-typing
+                >
                   {[0, 1, 2].map((i) => (
                     <motion.span
                       key={i}
@@ -285,7 +327,12 @@ export function ChatWidget({ config }: { config: AssistantConfig }) {
                 }}
                 data-chat-input
               />
-              <button type="submit" className="btn btn--primary chat__send" disabled={busy || !input.trim()} data-chat-send>
+              <button
+                type="submit"
+                className="btn btn--primary chat__send"
+                disabled={busy || !input.trim()}
+                data-chat-send
+              >
                 Отправить
               </button>
             </form>

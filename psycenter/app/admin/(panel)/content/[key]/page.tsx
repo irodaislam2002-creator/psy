@@ -18,7 +18,11 @@ export default async function ContentEdit({ params }: { params: Promise<{ key: s
       </p>
       <h1>{def.title}</h1>
       <p className="a-muted">{def.description}</p>
-      <BlockEditor blockKey={def.key} fields={def.fields} initial={value as unknown as Record<string, unknown>} />
+      <BlockEditor
+        blockKey={def.key}
+        fields={def.fields}
+        initial={value as unknown as Record<string, unknown>}
+      />
     </>
   );
 }

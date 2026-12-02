@@ -1,7 +1,12 @@
 import { z } from 'zod';
 import { handleUserMessage } from '@/lib/chat/engine';
 import { ensureSid, readSid, toPublic } from '@/lib/chat/session';
-import { clearMessages, countRecentUserMessages, countRecentUserMessagesByIp, getMessages } from '@/lib/db/chat';
+import {
+  clearMessages,
+  countRecentUserMessages,
+  countRecentUserMessagesByIp,
+  getMessages,
+} from '@/lib/db/chat';
 import { hit, rateLimitDisabled } from '@/lib/rate-limit';
 import { fail, ipHash, json, readJson, sameOrigin } from '@/lib/request';
 import { MAX_MESSAGE } from '@/lib/validation';
@@ -9,7 +14,13 @@ import { MAX_MESSAGE } from '@/lib/validation';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 30;
 
-const body = z.object({ message: z.string().trim().min(1, 'Напишите сообщение').max(MAX_MESSAGE, `Не длиннее ${MAX_MESSAGE} символов`) });
+const body = z.object({
+  message: z
+    .string()
+    .trim()
+    .min(1, 'Напишите сообщение')
+    .max(MAX_MESSAGE, `Не длиннее ${MAX_MESSAGE} символов`),
+});
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return fail(403, 'Запрос отклонён');

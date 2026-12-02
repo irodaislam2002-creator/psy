@@ -11,7 +11,9 @@ export async function PATCH(req: Request, ctx: Ctx) {
   const denied = await guard(req, true);
   if (denied) return denied;
   const id = await parseId(ctx);
-  const parsed = z.object({ status: z.enum(BOOKING_STATUSES as [string, ...string[]]) }).safeParse(await readJson(req));
+  const parsed = z
+    .object({ status: z.enum(BOOKING_STATUSES as [string, ...string[]]) })
+    .safeParse(await readJson(req));
   if (!id || !parsed.success) return fail(400, 'Неверный статус');
   const item = await updateBookingStatus(id, parsed.data.status as (typeof BOOKING_STATUSES)[number]);
   return item ? json({ item }) : fail(404, 'Заявка не найдена');

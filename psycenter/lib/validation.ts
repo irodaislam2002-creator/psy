@@ -22,10 +22,7 @@ export function isValidName(raw: string): boolean {
 }
 
 export const bookingInput = z.object({
-  name: z
-    .string()
-    .trim()
-    .refine(isValidName, 'Напишите имя буквами, от 2 до 60 символов'),
+  name: z.string().trim().refine(isValidName, 'Напишите имя буквами, от 2 до 60 символов'),
   phone: z.string().trim().refine(isValidPhone, 'Укажите номер из 9–15 цифр, например +998 90 123 45 67'),
   service: z.string().trim().min(1, 'Выберите направление').max(80),
   comment: z.string().trim().max(500).optional().default(''),

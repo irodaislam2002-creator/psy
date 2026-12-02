@@ -3,7 +3,16 @@ import { getDb, resetDbForTests } from '@/lib/db/client';
 import { getContent, saveBlock } from '@/lib/db/content';
 import { createQa, deleteQa, listQa, updateQa } from '@/lib/db/qa';
 import { createBooking, listBookings, updateBookingStatus, deleteBooking } from '@/lib/db/bookings';
-import { addMessage, deleteMessage, ensureSession, getMessages, listSessions, updateMessageContent, setDraft, getDraft } from '@/lib/db/chat';
+import {
+  addMessage,
+  deleteMessage,
+  ensureSession,
+  getMessages,
+  listSessions,
+  updateMessageContent,
+  setDraft,
+  getDraft,
+} from '@/lib/db/chat';
 import { DEFAULT_CONTENT } from '@/lib/content/defaults';
 import { SEED_QA } from '@/lib/content/seed-qa';
 
@@ -30,18 +39,32 @@ describe('слой БД (PGlite)', () => {
   });
 
   it('CRUD базы вопросов', async () => {
-    const created = await createQa({ question: 'Тест вопрос?', answer: 'Тест ответ', keywords: 'тест', source: 'ai' });
+    const created = await createQa({
+      question: 'Тест вопрос?',
+      answer: 'Тест ответ',
+      keywords: 'тест',
+      source: 'ai',
+    });
     expect(created.source).toBe('ai');
     const found = await listQa('тест ответ');
     expect(found.some((q) => q.id === created.id)).toBe(true);
-    const updated = await updateQa(created.id, { question: 'Новый вопрос?', answer: 'Новый ответ', keywords: '' });
+    const updated = await updateQa(created.id, {
+      question: 'Новый вопрос?',
+      answer: 'Новый ответ',
+      keywords: '',
+    });
     expect(updated?.question).toBe('Новый вопрос?');
     expect(await deleteQa(created.id)).toBe(true);
     expect(await deleteQa(created.id)).toBe(false);
   });
 
   it('заявки: создание, смена статуса, удаление', async () => {
-    const b = await createBooking({ name: 'Анна', phone: '+998901234567', service: 'Индивидуальная терапия', origin: 'form' });
+    const b = await createBooking({
+      name: 'Анна',
+      phone: '+998901234567',
+      service: 'Индивидуальная терапия',
+      origin: 'form',
+    });
     expect(b.status).toBe('new');
     const updated = await updateBookingStatus(b.id, 'in_progress');
     expect(updated?.status).toBe('in_progress');

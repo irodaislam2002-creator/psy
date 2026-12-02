@@ -12,7 +12,19 @@ function blank(fields: Field[]): Obj {
   return o;
 }
 
-function TagsInput({ name, label, hint, value, onChange }: { name: string; label: string; hint?: string; value: string[]; onChange: (v: string[]) => void }) {
+function TagsInput({
+  name,
+  label,
+  hint,
+  value,
+  onChange,
+}: {
+  name: string;
+  label: string;
+  hint?: string;
+  value: string[];
+  onChange: (v: string[]) => void;
+}) {
   const [text, setText] = useState(value.join(', '));
   return (
     <div className="a-field">
@@ -23,7 +35,12 @@ function TagsInput({ name, label, hint, value, onChange }: { name: string; label
         value={text}
         onChange={(e) => {
           setText(e.target.value);
-          onChange(e.target.value.split(',').map((s) => s.trim()).filter(Boolean));
+          onChange(
+            e.target.value
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean),
+          );
         }}
         aria-describedby={`${name}-hint`}
       />
@@ -34,12 +51,29 @@ function TagsInput({ name, label, hint, value, onChange }: { name: string; label
   );
 }
 
-function FieldEditor({ field, path, value, onChange }: { field: Field; path: string; value: unknown; onChange: (v: unknown) => void }) {
+function FieldEditor({
+  field,
+  path,
+  value,
+  onChange,
+}: {
+  field: Field;
+  path: string;
+  value: unknown;
+  onChange: (v: unknown) => void;
+}) {
   if (field.type === 'text') {
     return (
       <div className="a-field">
         <label htmlFor={path}>{field.label}</label>
-        <input id={path} name={path} value={String(value ?? '')} maxLength={field.max} onChange={(e) => onChange(e.target.value)} aria-describedby={field.hint ? `${path}-hint` : undefined} />
+        <input
+          id={path}
+          name={path}
+          value={String(value ?? '')}
+          maxLength={field.max}
+          onChange={(e) => onChange(e.target.value)}
+          aria-describedby={field.hint ? `${path}-hint` : undefined}
+        />
         {field.hint && (
           <p className="a-hint" id={`${path}-hint`}>
             {field.hint}
@@ -52,7 +86,15 @@ function FieldEditor({ field, path, value, onChange }: { field: Field; path: str
     return (
       <div className="a-field">
         <label htmlFor={path}>{field.label}</label>
-        <textarea id={path} name={path} rows={field.rows ?? 3} value={String(value ?? '')} maxLength={field.max} onChange={(e) => onChange(e.target.value)} aria-describedby={field.hint ? `${path}-hint` : undefined} />
+        <textarea
+          id={path}
+          name={path}
+          rows={field.rows ?? 3}
+          value={String(value ?? '')}
+          maxLength={field.max}
+          onChange={(e) => onChange(e.target.value)}
+          aria-describedby={field.hint ? `${path}-hint` : undefined}
+        />
         {field.hint && (
           <p className="a-hint" id={`${path}-hint`}>
             {field.hint}
@@ -62,7 +104,15 @@ function FieldEditor({ field, path, value, onChange }: { field: Field; path: str
     );
   }
   if (field.type === 'tags') {
-    return <TagsInput name={path} label={field.label} hint={field.hint} value={(value as string[]) ?? []} onChange={onChange} />;
+    return (
+      <TagsInput
+        name={path}
+        label={field.label}
+        hint={field.hint}
+        value={(value as string[]) ?? []}
+        onChange={onChange}
+      />
+    );
   }
   const items = (value as Obj[]) ?? [];
   const set = (next: Obj[]) => onChange(next);
@@ -84,13 +134,31 @@ function FieldEditor({ field, path, value, onChange }: { field: Field; path: str
               {field.itemLabel} {i + 1}
             </strong>
             <div className="a-item__tools">
-              <button type="button" className="a-btn" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`${field.itemLabel} ${i + 1}: выше`}>
+              <button
+                type="button"
+                className="a-btn"
+                onClick={() => move(i, -1)}
+                disabled={i === 0}
+                aria-label={`${field.itemLabel} ${i + 1}: выше`}
+              >
                 Выше
               </button>
-              <button type="button" className="a-btn" onClick={() => move(i, 1)} disabled={i === items.length - 1} aria-label={`${field.itemLabel} ${i + 1}: ниже`}>
+              <button
+                type="button"
+                className="a-btn"
+                onClick={() => move(i, 1)}
+                disabled={i === items.length - 1}
+                aria-label={`${field.itemLabel} ${i + 1}: ниже`}
+              >
                 Ниже
               </button>
-              <button type="button" className="a-btn a-btn--danger" onClick={() => set(items.filter((_, k) => k !== i))} aria-label={`${field.itemLabel} ${i + 1}: удалить`} data-item-delete>
+              <button
+                type="button"
+                className="a-btn a-btn--danger"
+                onClick={() => set(items.filter((_, k) => k !== i))}
+                aria-label={`${field.itemLabel} ${i + 1}: удалить`}
+                data-item-delete
+              >
                 Удалить
               </button>
             </div>
@@ -107,7 +175,12 @@ function FieldEditor({ field, path, value, onChange }: { field: Field; path: str
         </div>
       ))}
       {(field.max === undefined || items.length < field.max) && (
-        <button type="button" className="a-btn" onClick={() => set([...items, blank(field.fields)])} data-item-add>
+        <button
+          type="button"
+          className="a-btn"
+          onClick={() => set([...items, blank(field.fields)])}
+          data-item-add
+        >
           Добавить: {field.itemLabel.toLowerCase()}
         </button>
       )}
@@ -115,10 +188,21 @@ function FieldEditor({ field, path, value, onChange }: { field: Field; path: str
   );
 }
 
-export function BlockEditor({ blockKey, fields, initial }: { blockKey: string; fields: Field[]; initial: Obj }) {
+export function BlockEditor({
+  blockKey,
+  fields,
+  initial,
+}: {
+  blockKey: string;
+  fields: Field[];
+  initial: Obj;
+}) {
   const [value, setValue] = useState<Obj>(initial);
   const [version, setVersion] = useState(0);
-  const [status, setStatus] = useState<{ kind: 'idle' | 'ok' | 'error'; text: string }>({ kind: 'idle', text: '' });
+  const [status, setStatus] = useState<{ kind: 'idle' | 'ok' | 'error'; text: string }>({
+    kind: 'idle',
+    text: '',
+  });
   const [busy, setBusy] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
 
@@ -126,9 +210,16 @@ export function BlockEditor({ blockKey, fields, initial }: { blockKey: string; f
     e.preventDefault();
     setBusy(true);
     setStatus({ kind: 'idle', text: '' });
-    const res = await adminFetch(`/api/admin/content/${blockKey}`, { method: 'PUT', body: JSON.stringify(value) });
+    const res = await adminFetch(`/api/admin/content/${blockKey}`, {
+      method: 'PUT',
+      body: JSON.stringify(value),
+    });
     setBusy(false);
-    setStatus(res.ok ? { kind: 'ok', text: 'Сохранено. Изменения уже на сайте.' } : { kind: 'error', text: errorText(res.data) || 'Не удалось сохранить' });
+    setStatus(
+      res.ok
+        ? { kind: 'ok', text: 'Сохранено. Изменения уже на сайте.' }
+        : { kind: 'error', text: errorText(res.data) || 'Не удалось сохранить' },
+    );
   }
 
   async function reset() {
@@ -152,7 +243,13 @@ export function BlockEditor({ blockKey, fields, initial }: { blockKey: string; f
   return (
     <form className="a-form" onSubmit={save} key={version} data-block-form={blockKey}>
       {fields.map((f) => (
-        <FieldEditor key={f.name} field={f} path={f.name} value={value[f.name]} onChange={(v) => setValue((cur) => ({ ...cur, [f.name]: v }))} />
+        <FieldEditor
+          key={f.name}
+          field={f}
+          path={f.name}
+          value={value[f.name]}
+          onChange={(v) => setValue((cur) => ({ ...cur, [f.name]: v }))}
+        />
       ))}
       <div className="a-actions">
         <button type="submit" className="a-btn a-btn--primary" disabled={busy} data-save>

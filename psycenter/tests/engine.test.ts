@@ -60,7 +60,13 @@ describe('движок ассистента (mock LLM)', () => {
     expect(done.assistant.content).toMatch(/заявка №\d+ принята/);
     const list = (await listBookings()).filter((b) => b.sessionId === sid);
     expect(list).toHaveLength(1);
-    expect(list[0]).toMatchObject({ name: 'Алина', phone: '+998 90 555 44 33', service: 'Семейная и парная терапия', origin: 'chat', status: 'new' });
+    expect(list[0]).toMatchObject({
+      name: 'Алина',
+      phone: '+998 90 555 44 33',
+      service: 'Семейная и парная терапия',
+      origin: 'chat',
+      status: 'new',
+    });
     expect((await say('Это конфиденциально?')).assistant.source).toBe('db');
   });
 

@@ -8,7 +8,10 @@ export function clientIp(req: Request): string {
 }
 
 export function ipHash(req: Request): string {
-  return createHash('sha256').update(`${clientIp(req)}|${env.sessionSecret}`).digest('hex').slice(0, 32);
+  return createHash('sha256')
+    .update(`${clientIp(req)}|${env.sessionSecret}`)
+    .digest('hex')
+    .slice(0, 32);
 }
 
 /** Мутации принимаем только со своего сайта. Запросы без Origin (curl, тесты API) допускаются. */

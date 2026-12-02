@@ -2,7 +2,17 @@ import Link from 'next/link';
 import type { ContactsBlock, FooterBlock, NavBlock, ServicesBlock } from '@/lib/content/types';
 import { Mark } from './Arcs';
 
-export function Footer({ footer, nav, services, contacts }: { footer: FooterBlock; nav: NavBlock; services: ServicesBlock; contacts: ContactsBlock }) {
+export function Footer({
+  footer,
+  nav,
+  services,
+  contacts,
+}: {
+  footer: FooterBlock;
+  nav: NavBlock;
+  services: ServicesBlock;
+  contacts: ContactsBlock;
+}) {
   const tel = contacts.phone.replace(/[^\d+]/g, '');
   return (
     <footer className="footer">
@@ -18,7 +28,7 @@ export function Footer({ footer, nav, services, contacts }: { footer: FooterBloc
           <p className="footer__about">{footer.about}</p>
         </div>
         <nav aria-label="Навигация в подвале">
-          <h2>Разделы</h2>
+          <p className="footer__title">Разделы</p>
           <ul>
             {nav.links.map((l) => (
               <li key={l.href + l.label}>
@@ -28,7 +38,7 @@ export function Footer({ footer, nav, services, contacts }: { footer: FooterBloc
           </ul>
         </nav>
         <div>
-          <h2>Услуги</h2>
+          <p className="footer__title">Услуги</p>
           <ul>
             {services.items.slice(0, 5).map((s) => (
               <li key={s.title}>
@@ -38,7 +48,7 @@ export function Footer({ footer, nav, services, contacts }: { footer: FooterBloc
           </ul>
         </div>
         <div>
-          <h2>Связь</h2>
+          <p className="footer__title">Связь</p>
           <ul>
             <li>
               <a href={`tel:${tel}`}>{contacts.phone}</a>

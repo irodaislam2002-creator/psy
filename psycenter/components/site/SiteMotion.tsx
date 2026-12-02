@@ -42,14 +42,22 @@ export function SiteMotion() {
 
             const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
             if (title) {
-              gsap.set(title, { visibility: "visible" });
-              const split = SplitText.create(title, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
+              gsap.set(title, { visibility: 'visible' });
+              const split = SplitText.create(title, {
+                type: 'lines',
+                mask: 'lines',
+                linesClass: 'split-line',
+              });
               tl.from(split.lines, { yPercent: 105, duration: 0.9, stagger: 0.1 }, 0.1);
             }
-            gsap.set(items, { visibility: "visible" });
-            tl.from(items, { y: 18, autoAlpha: 0, duration: 0.7, stagger: 0.08, clearProps: 'transform' }, 0.35);
+            gsap.set(items, { visibility: 'visible' });
+            tl.from(
+              items,
+              { y: 18, autoAlpha: 0, duration: 0.7, stagger: 0.08, clearProps: 'transform' },
+              0.35,
+            );
             if (form) {
-              gsap.set(form, { visibility: "visible" });
+              gsap.set(form, { visibility: 'visible' });
               tl.from(form, { y: 28, autoAlpha: 0, duration: 0.9, clearProps: 'transform' }, 0.4);
             }
             if (rings.length) {
@@ -60,7 +68,14 @@ export function SiteMotion() {
                 tl.fromTo(
                   arcs,
                   { scale: 1 },
-                  { scale: 1.04, duration: 2, yoyo: true, repeat: 5, ease: 'sine.inOut', transformOrigin: '50% 100%' },
+                  {
+                    scale: 1.04,
+                    duration: 2,
+                    yoyo: true,
+                    repeat: 5,
+                    ease: 'sine.inOut',
+                    transformOrigin: '50% 100%',
+                  },
                   2,
                 );
               }
@@ -95,7 +110,9 @@ export function SiteMotion() {
                   end: 'bottom 55%',
                   scrub: 0.6,
                   onUpdate: (self) => {
-                    items.forEach((s, i) => s.classList.toggle('is-active', self.progress >= i / items.length - 0.001));
+                    items.forEach((s, i) =>
+                      s.classList.toggle('is-active', self.progress >= i / items.length - 0.001),
+                    );
                   },
                 },
               });

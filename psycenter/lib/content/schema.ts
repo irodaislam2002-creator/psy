@@ -1,9 +1,27 @@
 import { z } from 'zod';
 import type { ContentKey } from './types';
 
-export interface TextField { type: 'text'; name: string; label: string; max?: number; hint?: string }
-export interface TextareaField { type: 'textarea'; name: string; label: string; max?: number; rows?: number; hint?: string }
-export interface TagsField { type: 'tags'; name: string; label: string; hint?: string }
+export interface TextField {
+  type: 'text';
+  name: string;
+  label: string;
+  max?: number;
+  hint?: string;
+}
+export interface TextareaField {
+  type: 'textarea';
+  name: string;
+  label: string;
+  max?: number;
+  rows?: number;
+  hint?: string;
+}
+export interface TagsField {
+  type: 'tags';
+  name: string;
+  label: string;
+  hint?: string;
+}
 export interface ListField {
   type: 'list';
   name: string;
@@ -23,7 +41,12 @@ export interface BlockDef {
 }
 
 const ACCENT = 'Слова в *звёздочках* выделяются цветом.';
-const t = (name: string, label: string, extra: Partial<TextField> = {}): TextField => ({ type: 'text', name, label, ...extra });
+const t = (name: string, label: string, extra: Partial<TextField> = {}): TextField => ({
+  type: 'text',
+  name,
+  label,
+  ...extra,
+});
 const ta = (name: string, label: string, extra: Partial<TextareaField> = {}): TextareaField => ({
   type: 'textarea',
   name,
@@ -36,7 +59,10 @@ export const BLOCKS: BlockDef[] = [
     key: 'seo',
     title: 'Заголовок вкладки и описание',
     description: 'Что видно в поиске и во вкладке браузера.',
-    fields: [t('title', 'Заголовок страницы', { max: 70 }), ta('description', 'Описание для поиска', { max: 200, rows: 3 })],
+    fields: [
+      t('title', 'Заголовок страницы', { max: 70 }),
+      ta('description', 'Описание для поиска', { max: 200, rows: 3 }),
+    ],
   },
   {
     key: 'nav',
@@ -96,7 +122,11 @@ export const BLOCKS: BlockDef[] = [
         label: 'Услуги',
         itemLabel: 'Услуга',
         max: 10,
-        fields: [t('title', 'Название', { max: 60 }), ta('text', 'Описание', { max: 220, rows: 3 }), t('price', 'Цена', { max: 30 })],
+        fields: [
+          t('title', 'Название', { max: 60 }),
+          ta('text', 'Описание', { max: 220, rows: 3 }),
+          t('price', 'Цена', { max: 30 }),
+        ],
       },
     ],
   },
@@ -151,7 +181,11 @@ export const BLOCKS: BlockDef[] = [
         label: 'Отзывы',
         itemLabel: 'Отзыв',
         max: 9,
-        fields: [ta('text', 'Текст', { max: 360, rows: 3 }), t('name', 'Имя', { max: 40 }), t('service', 'Услуга', { max: 60 })],
+        fields: [
+          ta('text', 'Текст', { max: 360, rows: 3 }),
+          t('name', 'Имя', { max: 40 }),
+          t('service', 'Услуга', { max: 60 }),
+        ],
       },
     ],
   },
@@ -191,7 +225,10 @@ export const BLOCKS: BlockDef[] = [
     key: 'footer',
     title: 'Подвал',
     description: 'Описание и строка с правами.',
-    fields: [ta('about', 'Описание центра', { max: 240, rows: 3 }), t('copyright', 'Строка с правами', { max: 120 })],
+    fields: [
+      ta('about', 'Описание центра', { max: 240, rows: 3 }),
+      t('copyright', 'Строка с правами', { max: 120 }),
+    ],
   },
   {
     key: 'privacy',
@@ -206,7 +243,12 @@ export const BLOCKS: BlockDef[] = [
     fields: [
       t('name', 'Имя ассистента', { max: 40 }),
       ta('greeting', 'Приветствие', { max: 300, rows: 3 }),
-      { type: 'tags', name: 'quick', label: 'Быстрые вопросы', hint: 'До 6 коротких фраз. Фраза «Записаться…» запускает запись.' },
+      {
+        type: 'tags',
+        name: 'quick',
+        label: 'Быстрые вопросы',
+        hint: 'До 6 коротких фраз. Фраза «Записаться…» запускает запись.',
+      },
       t('disclaimer', 'Дисклеймер под заголовком', { max: 160 }),
       ta('crisis', 'Ответ при признаках кризиса', {
         max: 700,
@@ -227,9 +269,15 @@ export function getBlockDef(key: string): BlockDef | undefined {
 function fieldSchema(f: Field): z.ZodType {
   switch (f.type) {
     case 'text':
-      return z.string().trim().max(f.max ?? 200);
+      return z
+        .string()
+        .trim()
+        .max(f.max ?? 200);
     case 'textarea':
-      return z.string().trim().max(f.max ?? 2000);
+      return z
+        .string()
+        .trim()
+        .max(f.max ?? 2000);
     case 'tags':
       return z.array(z.string().trim().min(1).max(60)).max(12);
     case 'list':

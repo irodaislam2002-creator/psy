@@ -8,7 +8,10 @@ export const dynamic = 'force-dynamic';
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return fail(403, 'Запрос отклонён');
   const ip = ipHash(req);
-  if (!hit(`booking:${ip}`, 5, 60 * 60 * 1000) || (!rateLimitDisabled() && (await countBookingsByIp(ip, 3600)) >= 5)) {
+  if (
+    !hit(`booking:${ip}`, 5, 60 * 60 * 1000) ||
+    (!rateLimitDisabled() && (await countBookingsByIp(ip, 3600)) >= 5)
+  ) {
     return fail(429, 'Слишком много заявок. Позвоните нам или попробуйте позже.');
   }
   const body = await readJson(req);

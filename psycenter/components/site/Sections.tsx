@@ -1,4 +1,10 @@
-import type { ApproachBlock, FaqBlock, ServicesBlock, TeamBlock, TestimonialsBlock } from '@/lib/content/types';
+import type {
+  ApproachBlock,
+  FaqBlock,
+  ServicesBlock,
+  TeamBlock,
+  TestimonialsBlock,
+} from '@/lib/content/types';
 import { Accent } from './Accent';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -83,8 +89,20 @@ export function Team({ data }: { data: TeamBlock }) {
             <li key={m.name + i} className="person">
               <div className="person__avatar" aria-hidden="true">
                 <svg viewBox="0 0 120 120" focusable="false">
-                  <path d="M10 120 A50 50 0 0 1 110 120" fill="none" stroke="currentColor" strokeWidth="2" opacity=".35" />
-                  <path d="M30 120 A30 30 0 0 1 90 120" fill="none" stroke="currentColor" strokeWidth="2" opacity=".6" />
+                  <path
+                    d="M10 120 A50 50 0 0 1 110 120"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    opacity=".35"
+                  />
+                  <path
+                    d="M30 120 A30 30 0 0 1 90 120"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    opacity=".6"
+                  />
                 </svg>
                 <span>{initials(m.name)}</span>
               </div>

@@ -4,9 +4,15 @@ export interface ApiResult<T> {
   data: T & { error?: string; fields?: Record<string, string> };
 }
 
-export async function adminFetch<T = Record<string, unknown>>(url: string, init?: RequestInit): Promise<ApiResult<T>> {
+export async function adminFetch<T = Record<string, unknown>>(
+  url: string,
+  init?: RequestInit,
+): Promise<ApiResult<T>> {
   try {
-    const res = await fetch(url, { ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) } });
+    const res = await fetch(url, {
+      ...init,
+      headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
+    });
     const data = (await res.json().catch(() => ({}))) as ApiResult<T>['data'];
     return { ok: res.ok, status: res.status, data };
   } catch {
@@ -14,7 +20,11 @@ export async function adminFetch<T = Record<string, unknown>>(url: string, init?
   }
 }
 
-const fmt = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Tashkent' });
+const fmt = new Intl.DateTimeFormat('ru-RU', {
+  dateStyle: 'short',
+  timeStyle: 'short',
+  timeZone: 'Asia/Tashkent',
+});
 
 export function formatDate(iso: string): string {
   const d = new Date(iso);

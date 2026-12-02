@@ -40,7 +40,15 @@ export async function createBooking(input: {
   const rows = await db.query<BookingRow>(
     `insert into bookings (name, phone, service, comment, origin, session_id, ip_hash)
      values ($1, $2, $3, $4, $5, $6, $7) returning *`,
-    [input.name, input.phone, input.service, input.comment ?? '', input.origin, input.sessionId ?? null, input.ipHash ?? null],
+    [
+      input.name,
+      input.phone,
+      input.service,
+      input.comment ?? '',
+      input.origin,
+      input.sessionId ?? null,
+      input.ipHash ?? null,
+    ],
   );
   return map(rows[0]);
 }
@@ -48,7 +56,10 @@ export async function createBooking(input: {
 export async function listBookings(status?: BookingStatus): Promise<Booking[]> {
   const db = await getDb();
   const rows = status
-    ? await db.query<BookingRow>(`select * from bookings where status = $1 order by created_at desc, id desc`, [status])
+    ? await db.query<BookingRow>(
+        `select * from bookings where status = $1 order by created_at desc, id desc`,
+        [status],
+      )
     : await db.query<BookingRow>(`select * from bookings order by created_at desc, id desc`);
   return rows.map(map);
 }

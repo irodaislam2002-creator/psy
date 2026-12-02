@@ -36,7 +36,14 @@ export function Contacts({ data, services, cta }: { data: ContactsBlock; service
           </dl>
         </div>
         <div className="contacts__form">
-          <BookingForm title={data.formTitle} hint={data.formHint} services={services} cta={cta} variant="contacts" withComment />
+          <BookingForm
+            title={data.formTitle}
+            hint={data.formHint}
+            services={services}
+            cta={cta}
+            variant="contacts"
+            withComment
+          />
         </div>
       </div>
     </section>
