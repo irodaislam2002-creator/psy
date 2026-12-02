@@ -54,15 +54,15 @@
 
 ## Шаг 6. AI-ассистент
 
-- [ ] 6.1. `lib/chat/match.ts` (нормализация, стеммер, оценка) и тесты
-- [ ] 6.2. `lib/chat/crisis.ts` и тесты
-- [ ] 6.3. `lib/chat/booking-flow.ts` и тесты
-- [ ] 6.4. `lib/llm`: Gemini 3.1 Flash-Lite, Groq, mock, общий интерфейс, повтор и запасной провайдер
-- [ ] 6.5. `lib/chat/engine.ts`: порядок ответа и правила сохранения ответов AI в БД
-- [ ] 6.6. API: `POST /api/chat`, `GET /api/chat/history`, `PATCH/DELETE /api/chat/messages/:id`, `DELETE /api/chat`
-- [ ] 6.7. Виджет: кнопка снизу справа, панель, быстрые вопросы, правка и удаление своих сообщений (`motion`)
-- [ ] 6.8. Лимиты и валидация
-- [ ] 6.9. Коммит и push
+- [x] 6.1. `lib/chat/match.ts` (нормализация, стеммер, оценка) и тесты
+- [x] 6.2. `lib/chat/crisis.ts` и тесты
+- [x] 6.3. `lib/chat/booking-flow.ts` и тесты
+- [x] 6.4. `lib/llm`: Gemini 3.1 Flash-Lite, Groq, mock, общий интерфейс, повтор и запасной провайдер
+- [x] 6.5. `lib/chat/engine.ts`: порядок ответа и правила сохранения ответов AI в БД
+- [x] 6.6. API: `POST /api/chat`, `GET /api/chat/history`, `PATCH/DELETE /api/chat/messages/:id`, `DELETE /api/chat`
+- [x] 6.7. Виджет: кнопка снизу справа, панель, быстрые вопросы, правка и удаление своих сообщений (`motion`)
+- [x] 6.8. Лимиты и валидация
+- [x] 6.9. Коммит и push
 
 ## Шаг 7. Форма записи
 

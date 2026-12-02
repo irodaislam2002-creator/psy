@@ -30,7 +30,7 @@
 
 ## Состояние шагов
 
-См. `docs/TASKS.md` (галочки). Шаги 1–3 готовы (каркас Next 16, слой БД PGlite/Neon, сид, 21 unit-тест). Шаги 4, 5, 7 готовы (лендинг, GSAP-анимации, форма и /api/bookings). Текущий шаг: 6 (ассистент), затем 8 (админка), 9 (тесты).
+См. `docs/TASKS.md` (галочки). Шаги 1–3 готовы (каркас Next 16, слой БД PGlite/Neon, сид, 21 unit-тест). Шаги 1–7 готовы. Осталось: 8 (админка), 9 (e2e, линтеры, сборка, скриншоты, gate скилла), 10 (README, отчёт).
 
 ## Журнал решений
 
@@ -45,3 +45,7 @@
 - Скриншоты: `node scripts/shoot.mjs <url> shots/p 1440,390`. Playwright 1.65 ищет chromium-1255, а в `/opt/pw-browsers` лежит 1243: везде указывать `executablePath: '/opt/pw-browsers/chromium'`.
 - Запуск сервера для ручной проверки: `pkill -f next` (убивает и next-server!), `PGLITE_DIR=.data/pglite-dev npm run build`, `PGLITE_DIR=.data/pglite-dev npx next start -p 3100`.
 - `RATE_LIMIT_OFF=1` отключает лимиты (для e2e).
+- Шаг 6 (ассистент): `lib/chat/{match,crisis,booking-flow,engine,session}.ts`, `lib/llm/{types,gemini,groq,mock,prompt,index}.ts`. Порядок: кризис → запись (детерминированный сбор имя/телефон/направление, без LLM) → поиск в БД (порог 0.7) → LLM → запись пары в БД только если `onTopic && confident && shareable`, вопрос обезличен, нет телефонов/ссылок, нет дубля. Правка разрешена только последнему сообщению посетителя (не в ветке записи); удаление сообщения посетителя забирает ответ. API: `/api/chat` (POST, DELETE), `/api/chat/history`, `/api/chat/messages/[id]` (PATCH, DELETE). Сессия: кука `psy_sid`. Виджет: `components/chat/ChatWidget.tsx` (motion), атрибуты `data-chat-*` для e2e.
+- Тесты сейчас: 84 (vitest): content, db, match, chat-logic, engine. Gemini-модель `gemini-3.1-flash-lite`, запасной Groq, `LLM_PROVIDER=mock` в тестах.
+- Для e2e и ручной проверки: сервер `LLM_PROVIDER=mock RATE_LIMIT_OFF=1`. Скрипты проверки лежат в scratchpad (chat-check.mjs, motion-check.mjs), в репозиторий не входят.
+- Админка (шаг 8) должна: `lib/auth.ts` (HMAC-токен, Web Crypto), `proxy.ts` (matcher `/admin/:path*`, `/api/admin/:path*`), `app/admin/*`, `app/api/admin/*`, CSS `app/admin/admin.css`. Генератор форм по `lib/content/schema.ts` (BLOCKS). После PUT контента сайт обновляется сам (страницы `force-dynamic`).

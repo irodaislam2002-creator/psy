@@ -19,12 +19,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = { themeColor: '#1C3D7A', width: 'device-width', initialScale: 1 };
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const assistant = await getBlock('assistant');
   return (
     <>
       {children}
       <SiteMotion />
-      <ChatWidget />
+      <ChatWidget config={{ name: assistant.name, greeting: assistant.greeting, quick: assistant.quick, disclaimer: assistant.disclaimer }} />
     </>
   );
 }
